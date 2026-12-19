@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سلمى رجب — مطوّرة واجهات أمامية</title>
+<meta name="description" content="بورتفوليو سلمى رجب: واجهات ويب بـ HTML و CSS و JavaScript من غير مكتبات، عربي وإنجليزي.">
+<meta property="og:title" content="سلمى رجب — مطوّرة واجهات أمامية">
+<meta property="og:description" content="واجهات ويب بـ HTML و CSS و JavaScript من غير مكتبات. عربي وإنجليزي.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a2e'/%3E%3Ctext x='32' y='45' font-family='Tahoma,sans-serif' font-size='34' font-weight='bold' fill='%23faf6ee' text-anchor='middle'%3E%D8%B3%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --forest:#1f3a2e;
+    --forest-2:#2a4b3b;
+    --cream:#faf6ee;
+    --paper:#fffdf8;
+    --ink:#16211b;
+    --muted:#5f6f64;
+    --line:#e4dccb;
+    --gold:#c9a227;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+    line-height:1.75;font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  .top{position:sticky;top:0;z-index:20;background:rgba(250,246,238,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;gap:18px;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+  .mark{width:34px;height:34px;border-radius:10px;background:var(--forest);color:var(--cream);display:grid;place-items:center;font-size:17px;font-weight:700}
+  .nav{display:flex;gap:18px;margin-inline-start:auto;font-size:14.5px}
+  .nav a{text-decoration:none;color:var(--muted);padding:4px 0}
+  .nav a:hover{color:var(--forest)}
+  .lang{border:1px solid var(--line);background:var(--paper);color:var(--forest);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-width:48px}
+  .lang:hover{background:#fff;border-color:#cfc5ae}
+
+  .hero{padding:64px 0 44px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset-inline-end:-120px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(31,58,46,.09),transparent 65%);pointer-events:none}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#eaf1e9;border:1px solid #d3e0d2;color:var(--forest);padding:5px 13px;border-radius:999px;font-size:13px;font-weight:500}
+  .dot{width:7px;height:7px;border-radius:50%;background:#3f8f5f;box-shadow:0 0 0 3px rgba(63,143,95,.16)}
+  h1{font-size:clamp(32px,4.6vw,50px);line-height:1.25;margin:20px 0 12px;font-weight:700;letter-spacing:-.3px}
+  h1 span{color:var(--forest)}
+  .role{font-size:16.5px;color:var(--forest);font-weight:600;margin:0 0 14px}
+  .lede{max-width:60ch;color:var(--muted);font-size:16.5px;margin:0}
+  .actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--forest);color:var(--cream);box-shadow:0 14px 28px -18px rgba(31,58,46,.85)}
+  .btn-ghost{background:var(--paper);color:var(--forest);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#cfc5ae}
+
+  section{padding:44px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
+  .sec-head h2{font-size:23px;margin:0;font-weight:700}
+  .sec-head .rule{flex:1;height:1px;background:var(--line)}
+  .sec-head .kicker{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+
+  .featured{display:grid;grid-template-columns:1.2fr .95fr;background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -55px rgba(22,33,27,.9);margin-bottom:22px}
+  .featured .shot{background:#e9e3d5;min-height:320px}
+  .featured .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .featured .body{padding:30px 30px 32px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .tagline{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--forest);background:#eef3ec;border:1px solid #d9e4d6;border-radius:999px;padding:3px 11px;width:max-content}
+  .featured h3{margin:0;font-size:24px;font-weight:700;line-height:1.35}
+  .featured p{margin:0;color:var(--muted);font-size:15px}
+  .featured .credit{font-size:13px;color:#7b887d;border-inline-start:2px solid var(--line);padding-inline-start:12px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 22px 44px -46px rgba(22,33,27,.9);transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+  a.card:hover{transform:translateY(-3px);box-shadow:0 26px 48px -40px rgba(22,33,27,.7);border-color:#d6cbb3}
+  .card .thumb{aspect-ratio:16/10;overflow:hidden;background:#e9e3d5;border-bottom:1px solid var(--line)}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{margin:0;font-size:17.5px;font-weight:700}
+  .card p{margin:0;font-size:14px;color:var(--muted);line-height:1.7}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tag{font-size:11.5px;color:#4c5a50;background:#f0ece0;border-radius:999px;padding:2px 9px}
+  .go{margin-top:auto;padding-top:12px;font-size:13.5px;font-weight:600;color:var(--forest);display:flex;align-items:center;gap:6px}
+  .go .arrow{transition:transform .14s ease}
+  a.card:hover .go .arrow{transform:translateX(-3px)}
+  [dir=ltr] a.card:hover .go .arrow{transform:translateX(3px)}
+  .go.off{color:#8b978d;font-weight:500}
+
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 15px;font-size:14px;color:#3d4b42}
+
+  .contact{background:var(--forest);border-radius:24px;padding:40px 34px;color:var(--cream);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .contact h2{margin:0 0 8px;font-size:24px;font-weight:700}
+  .contact p{margin:0;color:#cdd8cf;font-size:15px}
+  .contact .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .contact .btn-primary{background:var(--cream);color:var(--forest)}
+  .contact .btn-ghost{background:transparent;color:var(--cream);border-color:rgba(250,246,238,.35)}
+  .contact .btn-ghost:hover{border-color:rgba(250,246,238,.7)}
+
+  #work{padding-top:8px}
+  #toolbox{padding-top:46px}
+  #contact{padding-top:40px;padding-bottom:6px}
+  footer{padding:34px 0 44px;color:#8b978d;font-size:13px;border-top:1px solid var(--line);margin-top:34px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .featured{grid-template-columns:1fr}
+    .featured .shot{min-height:220px;aspect-ratio:16/10}
+    .nav{display:none}
+    .hero{padding:44px 0 30px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><span class="mark">س</span><span data-ar="سلمى رجب" data-en="Salma Ragab">سلمى رجب</span></a>
+    <nav class="nav">
+      <a href="#work" data-ar="الشغل" data-en="Work">الشغل</a>
+      <a href="#toolbox" data-ar="اللي بستخدمه" data-en="Toolbox">اللي بستخدمه</a>
+      <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+    </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="pill"><span class="dot"></span><span data-ar="متاحة لشغل حر عن بُعد" data-en="Available for remote freelance work">متاحة لشغل حر عن بُعد</span></span>
+    <h1><span data-ar="ببني واجهات ويب" data-en="I build web interfaces">ببني واجهات ويب</span><br><span data-ar="بسيطة وسريعة، بالعربي والإنجليزي." data-en="that are clean, fast, and bilingual.">بسيطة وسريعة، بالعربي والإنجليزي.</span></h1>
+    <p class="role"><span data-ar="سلمى رجب · مطوّرة واجهات أمامية · الإسكندرية" data-en="Salma Ragab · Front-end developer · Alexandria, Egypt">سلمى رجب · مطوّرة واجهات أمامية · الإسكندرية</span></p>
+    <p class="lede" data-ar="بكتب HTML و CSS و JavaScript من غير مكتبات ولا build. الشغل اللي تحت كله كود من الأول، بيفتح على المتصفح على طول، وواجهاته عربي وإنجليزي من نفس الملف." data-en="Plain HTML, CSS and JavaScript. No frameworks, no build step. Everything below runs by opening a link, and every interface switches between Arabic and English.">بكتب HTML و CSS و JavaScript من غير مكتبات ولا build. الشغل اللي تحت كله كود من الأول، بيفتح على المتصفح على طول، وواجهاته عربي وإنجليزي من نفس الملف.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#work"><span data-ar="شوف الشغل" data-en="See the work">شوف الشغل</span></a>
+      <a class="btn btn-ghost" href="mailto:salmasamehragab2006@gmail.com"><span data-ar="ابعتلي إيميل" data-en="Email me">ابعتلي إيميل</span></a>
+    </div>
+  </div>
+
+  <div class="wrap" id="work">
+    <div class="sec-head">
+      <h2 data-ar="شغل مختار" data-en="Selected work">شغل مختار</h2>
+      <span class="rule"></span>
+      <span class="kicker" data-ar="٢٠٢٦" data-en="2026">٢٠٢٦</span>
+    </div>
+
+    <article class="featured">
+      <div class="shot"><img src="cowscore.png" alt="واجهة CowScore AI بالعربي: لوحة تحكم فيها بطاقات إحصاء ورسم بياني لدرجات BCS" data-ar-alt="واجهة CowScore AI بالعربي: لوحة تحكم فيها بطاقات إحصاء ورسم بياني لدرجات BCS" data-en-alt="CowScore AI dashboard in Arabic, with stat cards and a BCS distribution chart"></div>
+      <div class="body">
+        <span class="tagline"><span data-ar="مشروع جامعي" data-en="University project">مشروع جامعي</span></span>
+        <h3>CowScore AI</h3>
+        <p data-ar="تطبيق ويب بيقدّر حالة جسم البقرة من صورة. صمّمت الواجهة كلها: عربي/إنجليزي مع RTL، رفع صورة بالسحب، شاشة نتيجة بالدرجة ومؤشر ثقة، وتنبيه واضح إن النتيجة للمراجعة البيطرية، وسجل تقييمات." data-en="A web app that estimates a cow's body condition score from a photo. I designed and built the whole interface: Arabic/English with RTL, drag-and-drop upload, a result screen with the score and a confidence ring, a clear vet-review disclaimer, and an assessment history.">تطبيق ويب بيقدّر حالة جسم البقرة من صورة. صمّمت الواجهة كلها: عربي/إنجليزي مع RTL، رفع صورة بالسحب، شاشة نتيجة بالدرجة ومؤشر ثقة، وتنبيه واضح إن النتيجة للمراجعة البيطرية، وسجل تقييمات.</p>
+        <p class="credit" data-ar="الواجهة من شغلي؛ الموديل من شغل زميلة في الفريق." data-en="Interface is my work; the model is a teammate's.">الواجهة من شغلي؛ الموديل من شغل زميلة في الفريق.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">RTL</span><span class="tag">UI/UX</span></div>
+      </div>
+    </article>
+
+    <div class="grid">
+      <a class="card" href="study-plan-studio.html">
+        <div class="thumb"><img src="study-plan.png" alt="خطة — جدول مذاكرة أسبوعي بواجهة عربية" data-ar-alt="خطة — جدول مذاكرة أسبوعي بواجهة عربية" data-en-alt="Study Plan Studio: a weekly study schedule in Arabic"></div>
+        <div class="body">
+          <h3>خطة — Study Plan Studio</h3>
+          <p data-ar="بيبني جدول مذاكرة من مواعيد الامتحانات والوقت الفاضي عندك، وبيصدّر ملف تقويم .ics يتحط على الموبايل." data-en="Builds a dated study schedule from your exam dates and free hours, then exports an .ics calendar file you can drop into any calendar app.">بيبني جدول مذاكرة من مواعيد الامتحانات والوقت الفاضي عندك، وبيصدّر ملف تقويم .ics يتحط على الموبايل.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">iCalendar</span><span class="tag">RTL</span></div>
+          <div class="go"><span data-ar="افتح الديمو" data-en="Open the demo">افتح الديمو</span><span class="arrow">←</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="ml-playground.html">
+        <div class="thumb"><img src="ml-playground.png" alt="مختبر — k-means على لوح نقط" data-ar-alt="مختبر — k-means على لوح نقط" data-en-alt="ML Playground: k-means running on a scatter plot"></div>
+        <div class="body">
+          <h3>مختبر — ML Playground</h3>
+          <p data-ar="k-means و k-means++ والانحدار الخطي، مكتوبين من الأول خطوة بخطوة على canvas، مع منحنى الخطأ و R²." data-en="k-means (with k-means++) and linear regression written from scratch in JavaScript, drawn step by step on a canvas with an error curve and R².">k-means و k-means++ والانحدار الخطي، مكتوبين من الأول خطوة بخطوة على canvas، مع منحنى الخطأ و R².</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">ML</span></div>
+          <div class="go"><span data-ar="افتح الديمو" data-en="Open the demo">افتح الديمو</span><span class="arrow">←</span></div>
+        </div>
+      </a>
+
+      <article class="card">
+        <div class="thumb"><img src="pathfinding.png" alt="مسار — شبكة بحث عن مسار بخوارزمية A*" data-ar-alt="مسار — شبكة بحث عن مسار بخوارزمية A*" data-en-alt="Pathfinding Visualizer: an A* search grid"></div>
+        <div class="body">
+          <h3>مسار — Pathfinding Visualizer</h3>
+          <p data-ar="BFS و DFS و Dijkstra و A* بيتحركوا على نفس اللوح، ومقارنة بعدد الخلايا اللي كل واحد زارها." data-en="BFS, DFS, Dijkstra and A* animating on the same grid, side by side, so you can compare how many cells each one visits.">BFS و DFS و Dijkstra و A* بيتحركوا على نفس اللوح، ومقارنة بعدد الخلايا اللي كل واحد زارها.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Algorithms</span></div>
+          <div class="go off"><span data-ar="مشروع على الجهاز" data-en="Runs locally">مشروع على الجهاز</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wrap" id="toolbox">
+    <div class="sec-head">
+      <h2 data-ar="اللي بستخدمه" data-en="Toolbox">اللي بستخدمه</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="chips">
+      <span class="chip">HTML5</span>
+      <span class="chip">CSS3</span>
+      <span class="chip">JavaScript (ES6)</span>
+      <span class="chip">Canvas</span>
+      <span class="chip" data-ar="RTL وتعدد اللغات" data-en="RTL &amp; bilingual UI">RTL وتعدد اللغات</span>
+      <span class="chip" data-ar="تصميم واجهات" data-en="UI design">تصميم واجهات</span>
+      <span class="chip" data-ar="إتاحة (a11y)" data-en="Accessibility">إتاحة (a11y)</span>
+      <span class="chip" data-ar="Git و GitHub" data-en="Git &amp; GitHub">Git و GitHub</span>
+    </div>
+  </div>
+
+  <div class="wrap" id="contact" style="padding-bottom:8px">
+    <div class="contact">
+      <div>
+        <h2 data-ar="عندك شغل؟ ابعتلي." data-en="Got work? Send it over.">عندك شغل؟ ابعتلي.</h2>
+        <p data-ar="شغل حر صغير، صفحة، أو واجهة لمشروعك — عن بُعد وبتوافق مواعيد الدراسة." data-en="Small freelance jobs, a landing page, or the interface for your project. Remote, and it fits around my studies.">شغل حر صغير، صفحة، أو واجهة لمشروعك — عن بُعد وبتوافق مواعيد الدراسة.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-primary" href="mailto:salmasamehragab2006@gmail.com">salmasamehragab2006@gmail.com</a>
+        <a class="btn btn-ghost" href="https://github.com/SalmaMAS" target="_blank" rel="noopener">github.com/SalmaMAS</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-ar="سلمى رجب · الإسكندرية، مصر · ٢٠٢٦" data-en="Salma Ragab · Alexandria, Egypt · 2026">سلمى رجب · الإسكندرية، مصر · ٢٠٢٦</span>
+    <span data-ar="بعض المشاريع هنا اتبنت بمساعدة أدوات ذكاء اصطناعي كبداية." data-en="Some projects here were built with AI tools as a starting point.">بعض المشاريع هنا اتبنت بمساعدة أدوات ذكاء اصطناعي كبداية.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('langBtn');
+  var root = document.documentElement;
+  var TITLES = {
+    ar: 'سلمى رجب — مطوّرة واجهات أمامية',
+    en: 'Salma Ragab — Front-end developer'
+  };
+  function apply(lang){
+    var isAr = lang === 'ar';
+    root.lang = lang;
+    root.dir = isAr ? 'rtl' : 'ltr';
+    var nodes = document.querySelectorAll('[data-ar]');
+    for (var i = 0; i < nodes.length; i++) {
+      var v = nodes[i].getAttribute('data-' + lang);
+      if (v !== null) nodes[i].textContent = v;
+    }
+    var alts = document.querySelectorAll('[data-ar-alt]');
+    for (var j = 0; j < alts.length; j++) {
+      var a = alts[j].getAttribute('data-' + lang + '-alt');
+      if (a !== null) alts[j].setAttribute('alt', a);
+    }
+    document.title = TITLES[lang];
+    btn.textContent = isAr ? 'EN' : 'ع';
+    btn.setAttribute('aria-label', isAr ? 'Switch to English' : 'التبديل للعربية');
+    try { localStorage.setItem('pf-lang', lang); } catch(e){}
+  }
+  btn.addEventListener('click', function(){
+    apply(root.lang === 'ar' ? 'en' : 'ar');
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch(e){}
+  if (saved === 'en') apply('en');
+})();
+</script>
+</body>
+</html>
